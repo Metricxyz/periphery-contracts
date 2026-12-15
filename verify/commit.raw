@@ -1,0 +1,26 @@
+tree 8d66c0914cc02fbd8b0f2aff7a8b1fdb1d0a9838
+parent 0d9a9bd662e42c90a4a7dc8a4f7de10466d34a8b
+parent ba4f9622417c4a2b9943b2456c325c3087381f95
+author semyon-metric <semyon@metric.xyz> 1795706220 +0300
+committer GitHub <noreply@github.com> 1795706220 +0300
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ wsFcBAABCAAQBQJrCE1sCRC1aQ7uu5UhlAAAGvoQAH84Ny2SE43Ff2ZMvj5/Bfj/
+ hJ4vZYBprh/qJqJkIL/1J9ke4BPVVlEwcIuJ82h7+AhSh6Mwavt/8ti7HuUSZ8rB
+ yV8yAFK4nIIwOVNCpyn6KJCem9yvGFeyb0e2BKEig/qyH7l7ToI2txkIa/LdYJ3I
+ dnh4YZih4+iHlTIs+Vq1GuWSsw2TRpXpbgYxRo1XOaWBzbnYPhSoQJ4de3ANsfyZ
+ 7sviLhkatvTN4RdwF5jmowhLrwnfVxinx96vpa8sXPcwMw/Fuz5CRH2GhD7DhGwy
+ 9vm9ir8ZicwBUpre9QiE8P6w7y1UP/oSh1mYfGK6ztRVrfQiG51ewF3091/dF15o
+ Q6AcsqiOxvfCQz4dXx8QD8vFRiFFmxdKKRT4Q2RY6++nd+cHtd9swQl5jMpERhGI
+ T6/80vlPkKNW4xDFIoOxQdpP6kO1Mce/xS8udtcX6LIGOmJVL1t0pUC0szOIATRN
+ imq7IrGk4FitVGOx12G2Ly6OKR9t5L66lIWBMjqzGfZg8noan6HTyclb7uAmWxXA
+ k/XmpsUKokd82PgbMVr2sJ7bJ2YPG4/Sl8l1gpI8id+ud2Skl/4C0wHVZsyUf2Mu
+ kL75O/JC4sB6E0+11pXWd4T6Wb5YgZKetPQhm7CX5pK2c2ZkpJ0ubcv0hy7RUvpJ
+ t89Sk8UNYNfnZymMM3ch
+ =gnLB
+ -----END PGP SIGNATURE-----
+ 
+
+Merge pull request #71 from Metricxyz/address-audit
+
+Let BinShareCapExtension set its caps at initialize (Sherlock issue 25)
