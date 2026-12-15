@@ -1,0 +1,65 @@
+tree 57021d4ab949b2ce409adcc678df7db0808a3a22
+parent 0398f86fc90953e041c9998e1ac834804736c57c
+author christos-metric <christos@metric.xyz> 1793799328 -0500
+committer GitHub <noreply@github.com> 1793799328 +0100
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ wsFcBAABCAAQBQJq6zSgCRC1aQ7uu5UhlAAAAsQQAIs+ilpBaBNnG507XuuaLsnW
+ mHkOE4iMG5+xIXB6JDMC3a9brnfziMAZa78auR8VfnjQhS5My8LsRSeA61DRzw0G
+ atJUIA2OxJ7P26ypaOSIwm3VdgJdKU/34LJ3y+GDkB4ZGsC0ybpLVCnaNC7fnF3U
+ 4BTcLDU96O8cDWwm7uOVvnOGZwPsfAvxDxlL9TmTV+EQpxuVpoyvUwGz9BRIOXux
+ VXXVzalZPZnv8VWpfDtvgApoO1dGDNxzTMB/fTcTUpdKibt/JJI3d8WzxwgrxDcV
+ KVAzYnGyCvJPPVV6iJ6hNYzPZUwMdko1GJQW7WwD/c//5NDZqCHuftyuRVW4zPs4
+ DXsGdTBFd8ilmel65+KWd7UwY2qI2mI7bMc8OnzpwjX7nB6FO99dWQYQE/5oI0nn
+ jTGv2EjHUZKKcCeXZxkyiSJGsLzwQ38dVSacwURtrOoxcioKEGm1SrxOUOsp1+Tf
+ ItWkXmId8e373OThoTs2jARNLFNifwsBhwDa3X9iA0Q+YSyHSzAJpuUBVLus553f
+ yH5z/fz1fIJRNYmCszLM4JnsbC5XlChmVHaoY4WItqxlbP121SH/hjtms54r3q0i
+ Cafit4cd2bM48NH5IqDIXvg+UHx2WeBCvUDq8rzqTQ4CvLoJGT+76V92E7GlJPWL
+ ICLLhaoIj8/v98hYn513
+ =B1y+
+ -----END PGP SIGNATURE-----
+ 
+
+Resolve each ladder side whole-side-first (#69)
+
+* Resolve each ladder side whole-side-first
+
+The ladder walked each side bin by bin, simulating the cumulative trade
+through every bin, so its cost grew with the square of the funded bins
+(9.6M gas on Robinhood NVDA/USDG). It now simulates the whole side once;
+only if that is refused does it binary-search the funded bins for the
+stop bin, then bisect inside it as before.
+
+Rows are unchanged except that cumulativeIn is zero on rows not simulated
+on their own. A differential test checks the new library row by row
+against a frozen copy of the bin-by-bin walk.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+* Probe the first funded bin before reading the rest of the side
+
+Review fixes for the whole-side-first ladder:
+
+- Read bins lazily: read up to the first funded bin and simulate it on its
+  own. If it is refused (a tripped stop-loss), the side is settled having
+  read and simulated nothing past it, as the bin-by-bin walk did. Only if
+  it fills is the rest of the side read (one batched extsload) and the
+  whole side simulated, then the remaining rows binary-searched.
+- Price only the rows that are kept, so a bin past the stop whose bounds
+  cannot be computed (cumulative distance below -1e6) no longer reverts a
+  ladder the old walk returned.
+- Read each bin's state once (the bid side read it twice).
+- Drop the _simulate wrapper; _trySimulateExactOutput returns SimResult.
+- Tests: a far unpriceable bin past the stop, no storage reads past a
+  first-bin refusal, and bin-walk parity at 32 bins per side.
+
+On a 33-bin pool (maxBinsPerSide 32), vs the previous commit: a side
+refused at its first bin in afterSwap 2.28M -> 0.98M gas, in beforeSwap
+647k -> 323k; unrefused 907k -> 999k (the extra single-bin simulation);
+mid/late refusals within 1%.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
