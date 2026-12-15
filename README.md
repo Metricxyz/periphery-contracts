@@ -184,6 +184,8 @@ Every commit named in the audit reports is published here as a tag named `audit-
 | [`audit-cc8fef9`](https://github.com/Metricxyz/periphery-contracts/tree/audit-cc8fef9) | Zellic re-audit (Sep 2026), starting point: the re-audit reviewed the changes from here to `9b69f75` | `b756bf2b72b53390f13a0102c38d1a669a122178` | [`72c65de`](https://github.com/Metricxyz/pool-contracts/tree/audit-72c65de) | [VERIFY.md](https://github.com/Metricxyz/periphery-contracts/blob/audit-cc8fef9/VERIFY.md) |
 | [`audit-378a748`](https://github.com/Metricxyz/periphery-contracts/tree/audit-378a748) | Sherlock periphery update review (Sep 2026), audited                                                 | `97b1ec583933735d23a3e250e25978591b57e8cf` | [`d4d0e2a`](https://github.com/Metricxyz/pool-contracts/tree/audit-d4d0e2a) | [VERIFY.md](https://github.com/Metricxyz/periphery-contracts/blob/audit-378a748/VERIFY.md) |
 | [`audit-ed58520`](https://github.com/Metricxyz/periphery-contracts/tree/audit-ed58520) | Sherlock periphery update review (Sep 2026), fixes                                                   | `4cbfd5aa5866fd1e570ce4f7726ba65c4a6051f5` | [`d4d0e2a`](https://github.com/Metricxyz/pool-contracts/tree/audit-d4d0e2a) | [VERIFY.md](https://github.com/Metricxyz/periphery-contracts/blob/audit-ed58520/VERIFY.md) |
+| [`audit-1ac5555`](https://github.com/Metricxyz/periphery-contracts/tree/audit-1ac5555) | Sherlock collaborative audit (Nov 2026), audited                                                     | `f3f118bc007bd9a0d3f164a36ef31b58cd712c8d` | [`d4d0e2a`](https://github.com/Metricxyz/pool-contracts/tree/audit-d4d0e2a) | [VERIFY.md](https://github.com/Metricxyz/periphery-contracts/blob/audit-1ac5555/VERIFY.md) |
+| [`audit-6f4a587`](https://github.com/Metricxyz/periphery-contracts/tree/audit-6f4a587) | Sherlock collaborative audit (Nov 2026), fixes                                                       | `5784efc45ad0c994d55fd55a317f1086b3f51e11` | [`d4d0e2a`](https://github.com/Metricxyz/pool-contracts/tree/audit-d4d0e2a) | [VERIFY.md](https://github.com/Metricxyz/periphery-contracts/blob/audit-6f4a587/VERIFY.md) |
 
 In these tags the `lib/metric-core` submodule points at the private repository where the code was developed, so `git submodule update` can't fetch it. The same metric-core code is published in [pool-contracts](https://github.com/Metricxyz/pool-contracts) under the tag in the `lib/metric-core` column.
 
@@ -203,7 +205,9 @@ git rev-parse audit-ed58520:contracts   # 4cbfd5aa5866fd1e570ce4f7726ba65c4a6051
 
 ### Changes since the last audit
 
-Since `ed58520` there is one logic change: `02096b5` makes the quoter's live quotes revert with `PoolPaused` for paused pools. Unused code was also removed (an internal helper and the unused `InvalidPriceLimitForDirection` error), and the quoter's return values are now named. Every other change is to NatSpec, documentation or formatting.
+The `main` branch does not yet include the contracts from the November 2026 Sherlock audit (`MetricOmmPoolLiquidityZap`, `ZapMath` and `BinShareCapExtension`). They are published at `audit-1ac5555` (audited) and `audit-6f4a587` (fixes).
+
+Since `ed58520` there are two logic changes: `02096b5` makes the quoter's live quotes revert with `PoolPaused` for paused pools, and `LiquidityLadder` (used by `MetricOmmPoolDataProvider`) resolves each side of the ladder as a whole; this file is identical to the one in `1ac5555` and `6f4a587`. Unused code was also removed (an internal helper and the unused `InvalidPriceLimitForDirection` error), and the quoter's return values are now named. Every other change is to NatSpec, documentation or formatting.
 
 ## License
 
